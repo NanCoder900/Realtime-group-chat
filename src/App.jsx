@@ -1,4 +1,4 @@
-import "./sass/style.scss";
+import "./sass/app.scss";
 
 function App() {
    return <h1>Hello SaND MeetX</h1>;
