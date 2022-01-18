@@ -1,2 +1,2 @@
-@forward 'abstracts';
-@forward 'components';
+@use 'abstracts' as a;
+@use 'components';
