@@ -1,0 +1,18 @@
+.btn {
+	display: inline-block;
+	padding: 1.2rem;
+
+	&.round {
+		border-radius: 20px;
+	}
+
+	&.primary {
+		background-color: hsl(120, 52%, 28%);
+		color: #000;
+	}
+
+	&.secondary {
+		background-color: hsl(120, 70%, 13%);
+		color: #c4c4c4;
+	}
+}
