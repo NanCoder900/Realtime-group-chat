@@ -1,7 +1,10 @@
 import "./sass/app.scss";
+import Header from "./components/header/header";
 
 function App() {
-   return <h1>Hello SaND MeetX</h1>;
+   return (
+      <Header />
+   );
 }
 
 export default App;

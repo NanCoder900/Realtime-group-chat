@@ -1,0 +1,21 @@
+header {
+	min-height: 100vh;
+
+	&::before, &::after {
+		width: 50vw;
+		height: 100%;
+		z-index: -1;
+	}
+
+	&::before {
+		top: 0;
+		left: 0;
+		background-color: #ff0;
+	}
+
+	&::after {
+		top: 0;
+		left: 50vw;
+		background-color: #c4c4c4;
+	}
+}
