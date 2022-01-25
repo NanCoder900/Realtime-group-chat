@@ -1,0 +1,54 @@
+@use 'sass:map';
+@use "../../utilities/" as *;
+@use "../../abstracts/colors" as c;
+
+.banner {
+   height: 100vh;
+
+   @include grid($align: center) {
+      grid-template-rows: 6fr auto 5fr;
+   }
+
+   * {
+      height: max-content;
+   }
+
+   h2 {
+      font-size: 2.5rem;
+      text-align: center;
+      max-width: 80vw;
+      color: map-get($map: c.$clr-primary, $key: 200);
+   }
+
+   &-btn {
+      position: relative;
+      @include grid($align: center);
+      @include btn($border-radius: 20rem, $display: grid) {
+         gap: 1.5rem;
+         padding-left: 0.75rem;
+         font-size: 1.2rem;
+         font-weight: 400;
+
+         .right-arrow {
+            transform: all 2s ease;
+         }
+
+         $focus-selector: focus;
+         @supports selector(:focus-visible) {
+            $focus-selector: focus-visible;
+         }
+
+         &:hover,
+         &:#{$focus-selector} {
+            .right-arrow {
+               margin-left: 1rem;
+               box-shadow: 0 0 20px ;
+            }
+         }
+
+         .right-arrow {
+            @include btn($border-radius: $round, $category: secondary);
+         }
+      }
+   }
+}
