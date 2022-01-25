@@ -1,32 +1,35 @@
-.flex {
+@mixin flex($align: none, $dir: row) {
    display: flex;
 
-   &.center {
+   @if $align == center {
       justify-content: center;
       align-items: center;
    }
-
-   &.centerX {
+    @else if $align == centerX {
       justify-content: center;
    }
-
-   &.centerY {
+    @else if $align == centerY {
       align-items: center;
    }
-
-   &.outer {
+    @else if $align == outer {
       justify-content: space-between;
    }
-
-   &.inner {
+    @else if $align == outer-centerY {
+      justify-content: space-between;
+      align-items: center;
+   }
+    @else if $align == inner {
       justify-content: space-around;
    }
-
-   &.column {
-	   flex-direction: column;
+   @else if $align == inner-centerY {
+      justify-content: space-around;
+      align-items: center;
    }
-
-   &.row {
-	   flex-direction: row;
+    @else if $dir == row {
+      flex-direction: row;
    }
+    @else if $dir == row {
+      flex-direction: column;
+   }
+   @content;
 }

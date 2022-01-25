@@ -1,18 +1,21 @@
-.btn {
-	display: inline-block;
-	padding: 1.2rem;
+@use 'sass:map';
+@use '../abstracts/colors' as c;
+$round: 2rem;
+@mixin btn($display: inline-block, $border-radius: 0, $category: primary, $padding: 0.5rem) {
+   display: $display;
+   padding: $padding;
+   font-size: 1.2em;
+   border: none;
+   cursor: pointer;
+   border-radius: $border-radius;
 
-	&.round {
-		border-radius: 20px;
-	}
+   @if $category == primary {
+      background-color: map-get($map: c.$clr-primary, $key: 300);
+      color: map-get($map: c.$clr-primary-2, $key: 900);
+   } @else if $category == secondary {
+      background-color: map-get($map: c.$clr-secondary, $key: 100);
+      color: map-get($map: c.$clr-secondary-2, $key: 100);
+   }
 
-	&.primary {
-		background-color: hsl(120, 52%, 28%);
-		color: #000;
-	}
-
-	&.secondary {
-		background-color: hsl(120, 70%, 13%);
-		color: #c4c4c4;
-	}
+   @content;
 }

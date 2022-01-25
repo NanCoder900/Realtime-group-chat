@@ -1,7 +1,15 @@
-.grid {
+@mixin grid($align: none, $dir: column) {
 	display: grid;
 
-	&.center {
+	@if $align == center {
 		place-items: center;
 	}
+
+	@if $dir == row {
+		grid-auto-flow: row;
+	} @else if $dir == column {
+		grid-auto-flow: column;
+	}
+
+	@content;
 }
