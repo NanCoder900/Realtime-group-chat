@@ -5,7 +5,7 @@ export default function Banner() {
       <div className="banner">
          <h2>
             A free platform to chat, meet, share your feelings and collaborate
-            with your teammates!!!
+            with your teammates!
          </h2>
 
          <div className="banner-btn" tabIndex={8}>
