@@ -1,6 +1,6 @@
 import "./sass/app.scss";
 import Header from "./components/header/header";
-import "./firebasesdk"
+import "./firebase"
 
 function App() {
    return (

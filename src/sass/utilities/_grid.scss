@@ -1,5 +1,6 @@
-@mixin grid($align: none, $dir: column) {
+@mixin grid($align: none, $dir: column, $gap: 0) {
 	display: grid;
+	gap: $gap;
 
 	@if $align == center {
 		place-items: center;

@@ -1,54 +1,51 @@
-@use 'sass:map';
+@use "sass:map";
 @use "../../utilities/" as *;
 @use "../../abstracts/colors" as c;
 
 .banner {
    height: 100vh;
+   text-align: center;
 
    @include grid($align: center) {
-      grid-template-rows: 6fr auto 5fr;
-   }
-
-   * {
-      height: max-content;
+      grid-template-rows: 7fr 2fr 1fr;
    }
 
    h2 {
-      font-size: 2.5rem;
-      text-align: center;
+      font-size: clamp(1.2rem, calc(1.1vh + 1.2vw + 1.3rem), 2.5rem);
       max-width: 80vw;
       color: map-get($map: c.$clr-primary, $key: 200);
    }
 
    &-btn {
-      position: relative;
-      @include grid($align: center);
-      @include btn($border-radius: 20rem, $display: grid) {
-         gap: 1.5rem;
+      @include grid($align: center, $gap: 1.5rem);
+      @include btn(
+         $border-radius: 20rem,
+         $display: grid,
+         $font-size: clamp(.5rem, calc(.5vh + .5vw + .8rem), 2.5rem),
+         $font-weight: 400
+      ) {
          padding-left: 0.75rem;
-         font-size: 1.2rem;
-         font-weight: 400;
+      }
 
+      .right-arrow {
+         transition: all 1.8s cubic-bezier(0.68, -0.18, 0.11, 1.24);
+      }
+
+      $focus-selector: focus;
+      @supports selector(:focus-visible) {
+         $focus-selector: focus-visible;
+      }
+
+      &:hover,
+      &:#{$focus-selector} {
          .right-arrow {
-            transform: all 2s ease;
+            margin-left: 1rem;
+            box-shadow: 0 0 20px map-get($map: c.$clr-secondary, $key: 500);
          }
+      }
 
-         $focus-selector: focus;
-         @supports selector(:focus-visible) {
-            $focus-selector: focus-visible;
-         }
-
-         &:hover,
-         &:#{$focus-selector} {
-            .right-arrow {
-               margin-left: 1rem;
-               box-shadow: 0 0 20px ;
-            }
-         }
-
-         .right-arrow {
-            @include btn($border-radius: $round, $category: secondary);
-         }
+      .right-arrow {
+         @include btn($border-radius: $round, $category: secondary);
       }
    }
 }

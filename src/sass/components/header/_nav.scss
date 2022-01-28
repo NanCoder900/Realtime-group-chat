@@ -1,31 +1,79 @@
-@use "sass:string";
 @use "sass:map";
 @use "../../utilities/" as *;
 @use "../../abstracts/colors" as c;
 
 .nav {
-   @include flex($align: string.unquote("inner-centerY"));
+   @include flex($align: inner-centerY);
+   $width: 95vw;
+   width: $width;
 
-   position: sticky;
+   position: fixed;
    top: 0;
-   left: 0;
-   padding-block: 3vh;
+   left: 50%;
+   transform: translateX(-50%);
+
+   $padding: 3vh;
+   padding-block: $padding;
 
    .logo {
       width: min(14vw, 200px);
       text-align: center;
+      color: map-get($map: c.$clr-primary-2, $key: 100);
+
+      &:hover {
+         color: map-get($map: c.$clr-primary-2, $key: 400);
+         text-decoration: underline;
+      }
+   }
+
+   .hamburger {
+      display: none;
    }
 
    &-main-links {
       @include flex($align: center);
 
-      width: 50vw;
+      width: max(50vw, 100px);
       list-style: none;
 
-      li a {
-         padding-inline: 1.2rem;
-         font-size: 1.2rem;
+      a {
+         position: relative;
+         display: inline-block;
+         --margin: 3;
+         margin-inline: calc(var(--margin) * 0.35em);
+         font-size: clamp(1rem, calc(1vw + 0.65rem), 2.5rem);
          font-weight: 500;
+
+         &::after {
+            bottom: 0;
+            left: 0;
+
+            height: 0.2em;
+            width: 0%;
+
+            background-color: map-get($map: c.$clr-primary, $key: 400);
+
+            transition: width 1s ease;
+         }
+         @mixin active() {
+            &::after {
+               width: 100%;
+            }
+         }
+
+         @supports selector(:focus-visible) {
+            &:hover,
+            &:focus-visible {
+               @include active();
+            }
+         }
+
+         @supports not selector(:focus-visible) {
+            &:hover,
+            &:focus {
+               @include active();
+            }
+         }
       }
    }
 
@@ -53,29 +101,104 @@
             $padding: $padding
          );
       }
-      
    }
-}
 
-.nav-skipper {
-   display: none;
-   will-change: display;
+   &-skipper {
+      opacity: 0;
+      will-change: opacity;
 
-   position: absolute;
-   top: 2vh;
-   left: 18rem;
+      position: absolute;
+      top: 2vh;
+      left: min(18vw, 18rem);
 
-   padding: 0.5rem 0.8rem;
-   border: 2px solid map-get($map: c.$clr-primary-2, $key: 200);
+      padding: 0.5rem 0.8rem;
+      border: 2px solid map-get($map: c.$clr-primary-2, $key: 200);
 
-   background-color: map-get($map: c.$clr-secondary-2, $key: 100);
-   pointer-events: none;
-   user-select: none;
-   cursor: pointer;
+      background-color: map-get($map: c.$clr-secondary-2, $key: 100);
+      pointer-events: none;
+      user-select: none;
+      cursor: pointer;
 
-   &:focus {
-      display: block;
-      pointer-events: all;
-      user-select: all;
+      &:focus,
+      &:focus-visible {
+         opacity: 1;
+         pointer-events: all;
+         user-select: all;
+      }
+   }
+   @media (max-width: 500px) {
+      height: 100vh;
+      @include flex($dir: column);
+
+      /* To fix the problem in hovering the btns in banner because of height & stacking */
+      pointer-events: none;
+      * {
+         pointer-events: all;
+      }
+      .logo {
+         position: absolute;
+         top: $padding;
+         left: 0;
+         width: $width;
+         padding-block: $padding;
+         text-align: left;
+         font-size: 1.2rem;
+      }
+
+      &-main-links {
+         margin-block: -2 * $padding;
+
+         width: 100vw;
+         height: 100vh;
+
+         z-index: 1;
+         background-color: map-get($map: c.$clr-secondary-2, $key: 800);
+         @include flex($dir: column);
+
+         transition: transform 1s ease;
+
+         a {
+            margin-block: calc(var(--margin) * 1vh);
+            font-size: 2rem;
+         }
+      }
+
+      &-btns {
+         position: absolute;
+         top: $padding;
+         right: 0;
+      }
+
+      .hamburger {
+         @include btn(
+            $border-radius: $round,
+            $padding: 1rem,
+            $font-size: 1.5em
+         );
+         position: absolute;
+         bottom: 6vh;
+         right: 6vw;
+         z-index: 2;
+
+         user-select: none;
+
+         @mixin active() {
+            box-shadow: 0 0 20px map-get($map: c.$clr-primary, $key: 200);
+         }
+
+         @supports selector(:focus-visible) {
+            &:hover,
+            &:focus-visible {
+               @include active();
+            }
+         }
+
+         @supports not selector(:focus-visible) {
+            &:hover,
+            &:focus {
+               @include active();
+            }
+         }
+      }
    }
 }
