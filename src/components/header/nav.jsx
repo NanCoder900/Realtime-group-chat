@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 
 export default function Nav() {
    const [navOpened, setNavOpened] = useState(false);
@@ -9,16 +9,7 @@ export default function Nav() {
       setNavOpened(!navOpened);
    }
 
-   // useEffect(() => {
-   //    switch (navOpened) {
-   //       case true:
-   //          navMainLinksStyles = {transform: tran}
-   //          break;
-      
-   //       default:
-   //          break;
-   //    }
-   // }, [navOpened])
+ 
 
    return (
       <nav className="nav">
