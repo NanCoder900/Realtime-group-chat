@@ -23,6 +23,7 @@
       &:hover {
          color: map-get($map: c.$clr-primary-2, $key: 400);
          text-decoration: underline;
+         transition: 0.3.5ms;
       }
    }
 
