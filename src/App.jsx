@@ -1,5 +1,5 @@
 import "./sass/app.scss";
-import Header from "./components/header/header";
+import Header from "./components/header/Header";
 import "./firebase"
 
 function App() {
