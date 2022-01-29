@@ -3,14 +3,10 @@ import React, { useState } from "react";
 export default function Nav() {
    const [navOpened, setNavOpened] = useState(false);
 
-   const navMainLinksStyles = {};
-
    const handleHamburgerClick = () => {
       setNavOpened(!navOpened);
    }
-
- 
-
+   
    return (
       <nav className="nav">
          <a href="/" tabIndex={1}>
@@ -20,7 +16,7 @@ export default function Nav() {
             Skip Navigation
          </div>
 
-         <span className="material-icons hamburger" onClick={handleHamburgerClick}>{navOpened ? "close" : "menu"}</span>
+         <span className="material-icons hamburger" onClick={handleHamburgerClick} style={navOpened ? {transform: "rotateZ(180deg)"} : {transform: "rotateZ(360deg)"}}>{navOpened ? "close" : "menu"}</span>
 
          <ul className="nav-main-links" style={ navOpened ? {transform: "translateX(0%)"} : {transform: "translateX(100%)"} }>
             <li>
