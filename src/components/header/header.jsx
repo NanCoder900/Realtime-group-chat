@@ -1,6 +1,6 @@
 import React from 'react';
-import Nav from './nav';
-import Banner from './banner';
+import Nav from './Nav';
+import Banner from './Banner';
 
 export default function Header() {
 	return (
