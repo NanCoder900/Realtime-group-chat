@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Nav() {
    const [navOpened, setNavOpened] = useState(false);
@@ -9,9 +10,9 @@ export default function Nav() {
    
    return (
       <nav className="nav">
-         <a href="/" tabIndex={1}>
+         <Link to="/" tabIndex={1}>
             <h1 className="logo">SaND MeetX</h1>
-         </a>
+         </Link>
          <div className="nav-skipper" tabIndex={2}>
             Skip Navigation
          </div>
@@ -20,29 +21,29 @@ export default function Nav() {
 
          <ul className="nav-main-links" style={ navOpened ? {transform: "translateX(0%)"} : {transform: "translateX(100%)"} }>
             <li>
-               <a href="/" tabIndex={3}>
+               <Link to="/home" tabIndex={3}>
                   Home
-               </a>
+               </Link>
             </li>
             <li>
-               <a href="/" tabIndex={4}>
+               <Link to="/about" tabIndex={4}>
                   About
-               </a>
+               </Link>
             </li>
             <li>
-               <a href="/" tabIndex={5}>
+               <Link to="/contact" tabIndex={5}>
                   Contact
-               </a>
+               </Link>
             </li>
          </ul>
 
          <div className="nav-btns">
-            <button className="nav-btn-primary" tabIndex={6}>
+            <Link to="/login" className="nav-btn-primary" tabIndex={6}>
                Log in
-            </button>
-            <button className="nav-btn-secondary" tabIndex={7}>
+            </Link>
+            <Link to="/signup" className="nav-btn-secondary" tabIndex={7}>
                Sign Up
-            </button>
+            </Link>
          </div>
       </nav>
    );
