@@ -12,11 +12,11 @@ $round: 2rem;
    -webkit-tap-highlight-color: transparent;
 
    @if $category == primary {
-      background-color: map-get($map: c.$clr-primary, $key: 300);
-      color: map-get($map: c.$clr-primary-2, $key: 900);
+      background-color: map-get($map: c.$clr-primary, $key: 500);
+      color: map-get($map: c.$clr-primary-2, $key: 100);
    } @else if $category == secondary {
       background-color: map-get($map: c.$clr-secondary, $key: 100);
-      color: map-get($map: c.$clr-secondary-2, $key: 100);
+      color: map-get($map: c.$clr-secondary-2, $key: 700);
    }
 
    @content;
