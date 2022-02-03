@@ -43,6 +43,7 @@
       }
 
       a {
+         color: map-get($map: c.$clr-secondary-3, $key: 200);
          position: relative;
          display: inline-block;
          --margin: 3;
