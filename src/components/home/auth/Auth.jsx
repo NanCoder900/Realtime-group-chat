@@ -31,13 +31,13 @@ export default function Auth({ authType }) {
       try {
          setError("");
          setLoading(true);
-         if (type === "login") {
+         if (authType === "login") {
             await login(email, password);
          } else {
             await signUp(email, password);
          }
-      } catch {
-         setError("Failed to log in");
+      } catch(error) {
+         setError(`Failed to log in - ${error.message}`);
       }
       setLoading(false);
    }
@@ -64,6 +64,7 @@ export default function Auth({ authType }) {
          <button type="submit" disabled={loading}>
             {authType === "login" ? "Login" : "Sign Up"}
          </button>
+         {currentUser && currentUser.email}
       </form>
    );
 }
