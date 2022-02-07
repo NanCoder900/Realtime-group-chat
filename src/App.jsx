@@ -2,10 +2,11 @@ import "./sass/app.scss";
 import Header from "./components/home/header/Header";
 import About from "./components/home/about/About";
 import Contact from "./components/home/contact/Contact";
-import Login from "./components/home/login/Login";
 import NotFound from "./components/NotFound";
-import { AuthProvider } from "./AuthState";
+import { AuthProvider } from "./contexts/AuthContext";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import SignUp from "./components/home/auth/SignUp";
+import Login from "./components/home/auth/Login";
 
 function App() {
    return (
@@ -16,8 +17,8 @@ function App() {
                <Route path="home" element={<Header />} />
                <Route path="about" element={<About />} />
                <Route path="contact" element={<Contact />} />
-               <Route path="login" element={<Login type="login" />} />
-               <Route path="signup" element={<Login type="signup" />} />
+               <Route path="/login" element={<Login />} />
+               <Route path="/signup" element={<SignUp />} />
 
                <Route path="*" element={<NotFound />} />
             </Routes>
