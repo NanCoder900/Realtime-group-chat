@@ -1,17 +1,24 @@
 import React, { useRef, forwardRef, useState } from "react";
 import { useAuth } from "../../../contexts/AuthContext";
+import { faFacebookSquare, faGithub } from "@fortawesome/free-brands-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import googleLogo from "../../../../Assets/Graphics/google_logo.png";
+import "../../../sass/components/auth/_auth.scss";
 
-const Feild = forwardRef(({ inputType, id, placeholder }, ref) => {
+const Feild = forwardRef(({ inputType, id, placeholder, name }, ref) => {
    return (
       <div className="field">
          <input
             type={inputType}
             name={id}
             id={id}
-            placeholder={placeholder}
+            placeholder=" "
             ref={ref}
+            required="true"
          />
-         <label htmlFor={id}></label>
+         <label htmlFor={id} className="label-name">
+            <span className="content-name">{name}</span>
+         </label>
       </div>
    );
 });
@@ -36,35 +43,60 @@ export default function Auth({ authType }) {
          } else {
             await signUp(email, password);
          }
-      } catch(error) {
+      } catch (error) {
          setError(`Failed to log in - ${error.message}`);
       }
       setLoading(false);
    }
 
    return (
-      <form className="login-form" onSubmit={(e) => handleSubmit(e)}>
-         {error && error}
-         <h1>{authType === "login" ? "Welcome back!!" : "New here??"}</h1>
+      <div className="wrapper">
+      <h1><strong>SaND Community</strong> - One account for all our services</h1>
+      <div className="container">
+         <form className="form" onSubmit={(e) => handleSubmit(e)}>
 
-         <Feild
-            id="email"
-            inputType="email"
-            placeholder="Enter you email here"
-            ref={emailRef}
-         />
+            <h2>Sign {authType === "login" ? "in" : "up"} With</h2>
 
-         <Feild
-            id="password"
-            inputType="password"
-            placeholder="Enter your password here"
-            ref={passwordRef}
-         />
+            <div className="error" style={{opacity: error ? 1: 0}}>{error || "Failed to log in - Firebase: Error (auth/user-not-found)"
+            // Dummy text
+            }</div>
 
-         <button type="submit" disabled={loading}>
-            {authType === "login" ? "Login" : "Sign Up"}
-         </button>
-         {currentUser && currentUser.email}
-      </form>
+            <div className="auth-btns-cont">
+               <button className="btn btn-facebook">
+                  <FontAwesomeIcon icon={faFacebookSquare} /> Facebook
+               </button>
+               <button className="btn btn-google">
+                  <img src={googleLogo} alt="G" className="google-logo" />{" "}
+                  Google
+               </button>
+               <button className="btn btn-github">
+                  <FontAwesomeIcon icon={faGithub} /> Github
+               </button>
+            </div>
+
+            <div style={{textAlign: "center", fontWeight: "500", fontSize: "1.2rem", marginBlock: "4vh 2vh"}}>OR</div>
+
+            
+            <div className="field-group">
+               <Feild
+                  id="email"
+                  inputType="email"
+                  ref={emailRef}
+                  name="Email"
+               />
+               <Feild
+                  id="password"
+                  inputType="password"
+                  ref={passwordRef}
+                  name="Password"
+               />
+            </div>
+            <button type="submit" disabled={loading} className="btn btn-submit">
+               {authType === "login" ? "Login" : "Sign Up"}
+            </button>
+            {currentUser && currentUser.email}
+         </form>
+      </div>
+      </div>
    );
 }

@@ -9,8 +9,8 @@ const firebaseConfig = {
   projectId: "smeetx",
   storageBucket: "smeetx.appspot.com",
   messagingSenderId: "94161850208",
-  appId: "1:94161850208:web:141d12b0bd9ae9fe79d805",
-  measurementId: "G-Q2D3N1WR0S"
+  appId: "1:94161850208:web:7955a12c2c5919a579d805",
+  measurementId: "G-YBJBS1RR15"
 };
 
 const app = initializeApp(firebaseConfig);
