@@ -1,6 +1,6 @@
 import React, { useRef, forwardRef, useState } from "react";
 import { useAuth } from "../../../contexts/AuthContext";
-import { faGithub, faMicrosoft } from "@fortawesome/free-brands-svg-icons";
+import { faApple, faGithub, faMicrosoft } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import googleLogo from "../../../../Assets/Graphics/google_logo.png";
 import "../../../sass/components/auth/_auth.scss";
@@ -90,7 +90,7 @@ export default function Auth({ authType }) {
 
             <div className="auth-btns-cont">
                <button className="btn btn-facebook" onClick={e => handleAuthWithFacebook(e)}>
-                  <FontAwesomeIcon icon={faMicrosoft} /> Microsoft Account
+                  <FontAwesomeIcon icon={faApple} /> Microsoft Account
                </button>
                <button className="btn btn-google" onClick={e => handleAuthWithGoogle(e)}>
                   <img src={googleLogo} alt="G" className="google-logo" />{" "}
@@ -123,8 +123,11 @@ export default function Auth({ authType }) {
             {authType === "login" ? "Login" : "Sign Up"}
             </button>
             {currentUser && currentUser.email}
+            
          </form>
       </div>
       </div>
    );
+
+   
 }
