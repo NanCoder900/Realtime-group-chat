@@ -7,13 +7,14 @@ import {
    onAuthStateChanged,
    sendPasswordResetEmail,
    GithubAuthProvider,
-   getRedirectResult
+   GoogleAuthProvider,
+   FacebookAuthProvider,
+   signInWithRedirect,
 } from "firebase/auth";
 
 import { auth } from "../firebase";
 
 const AuthContext = createContext();
-
 
 export function useAuth() {
    return useContext(AuthContext);
@@ -32,13 +33,18 @@ export function AuthProvider({ children }) {
    };
 
    const authWithGithub = () => {
-      return getRedirectResult(auth)
-         .then((result) => {
-            const credential = GithubAuthProvider.credentialFromResult(result);
-            if (credential) {
-               const token = credential.accessToken;
-            }
-         });
+      const provider = new GithubAuthProvider();
+      return signInWithRedirect(auth, provider);
+   };
+
+   const authWithGoogle = () => {
+      const provider = new GoogleAuthProvider();
+      return signInWithRedirect(auth, provider);
+   };
+
+   const authWithFacebook = () => {
+      const provider = new FacebookAuthProvider();
+      return signInWithRedirect(auth, provider);
    };
 
    const logout = () => {
@@ -63,6 +69,8 @@ export function AuthProvider({ children }) {
       logout,
       resetPassword,
       authWithGithub,
+      authWithGoogle,
+      authWithFacebook,
       currentUser,
    };
    return (

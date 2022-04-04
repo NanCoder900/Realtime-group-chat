@@ -14,7 +14,7 @@ const Feild = forwardRef(({ inputType, id, placeholder, name }, ref) => {
             id={id}
             placeholder=" "
             ref={ref}
-            required="true"
+            required={true}
          />
          <label htmlFor={id} className="label-name">
             <span className="content-name">{name}</span>
@@ -26,7 +26,7 @@ const Feild = forwardRef(({ inputType, id, placeholder, name }, ref) => {
 export default function Auth({ authType }) {
    const emailRef = useRef();
    const passwordRef = useRef();
-   const { login, signUp, currentUser } = useAuth();
+   const { login, signUp, currentUser, authWithGithub, authWithGoogle, authWithFacebook } = useAuth();
    const [error, setError] = useState("");
    const [loading, setLoading] = useState(false);
 
@@ -49,6 +49,33 @@ export default function Auth({ authType }) {
       setLoading(false);
    }
 
+   async function handleAuthWithGithub(e) {
+      try {
+         e.preventDefault();
+         await authWithGithub();
+      } catch (error) {
+         setError(`Failed to log in - ${error.message}`);
+      }
+   }
+
+   async function handleAuthWithGoogle(e) {
+      try {
+         e.preventDefault();
+         await authWithGoogle();
+      } catch (error) {
+         setError(`Failed to log in - ${error.message}`);
+      }
+   }
+
+   async function handleAuthWithFacebook(e) {
+      try {
+         e.preventDefault();
+         await authWithFacebook();
+      } catch (error) {
+         setError(`Failed to log in - ${error.message}`);
+      }
+   }
+
    return (
       <div className="wrapper">
       <h1><strong>SaND Community</strong> - One account for all our services</h1>
@@ -62,14 +89,14 @@ export default function Auth({ authType }) {
             }</div>
 
             <div className="auth-btns-cont">
-               <button className="btn btn-facebook">
+               <button className="btn btn-facebook" onClick={e => handleAuthWithFacebook(e)}>
                   <FontAwesomeIcon icon={faFacebookSquare} /> Facebook
                </button>
-               <button className="btn btn-google">
+               <button className="btn btn-google" onClick={e => handleAuthWithGoogle(e)}>
                   <img src={googleLogo} alt="G" className="google-logo" />{" "}
                   Google
                </button>
-               <button className="btn btn-github">
+               <button className="btn btn-github" onClick={e => handleAuthWithGithub(e)}>
                   <FontAwesomeIcon icon={faGithub} /> Github
                </button>
             </div>
