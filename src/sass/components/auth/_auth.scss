@@ -4,30 +4,33 @@
 
 
 @keyframes animateBg {
-	0% {
-		background-position: 0% 0%;
-	}
-	100% {
-		background-position: 0% 100%;
-	}
+   0% {
+      background-position: 0% 50%;
+   }
+
+   50% {
+      background-position: 100% 50%;
+   }
+
+   100% {
+      background-position: 0% 50%;
+   }
 }
+
 body {
-	animation: animateBg 6.1s  ease-in infinite;
-	background-image: linear-gradient(0deg,#cf5c5c,#c19b4a,#def2a0,#c6ee4a,#42eca6,#64b3d9,#126675,#498ada,#5b73df,#897ed3,#cf5c5c,#c19b4a);
-	background-size: 100% 1100%;
-	height: 100vh;
-	width: 100vw;
+   height: 100vh;
+   width: 100vw;
+   overflow: hidden;
+   background-color: #061025;
+
 }
-
-
-
-
 
 .wrapper {
-   position: absolute;
-   top: 50%;
-   left: 50%;
-   transform: translate(-50%, -50%);
+   width: 100vw;
+   height: 100vh;
+   display: grid;
+   place-items: center;
+   z-index: -5;
 }
 
 h1 {
@@ -37,28 +40,22 @@ h1 {
    font-size: var(--fsz);
    margin-top: 0.5rem;
    color: whitesmoke;
-   // color: hsl(0, 0%, 80%);
 
    strong {
       font-size: var(--fsz);
       color: red;
-      // color: hsl(0, 0%, 90%);
    }
 }
 
 .container {
+   position: relative;
+   color: white;
    width: clamp(30vw, 500px, 90vw);
    padding-block: 5.3vh;
    border-radius: 0.3rem;
    background-color: white;
-   // background: #222;
-   // box-shadow: 0 3px 15px #fffd;
-   // box-shadow: 20px 20px 50px #00d2c6,
-   //    -30px -30px 60px #00ffff;
-   backdrop-filter: blur(10px) saturate(150%);
-   -webkit-backdrop-filter: blur(10px) saturate(200%);
-   background-color: rgba(17, 25, 40, 0.67);
-   border-radius: 12px;
+   background-color: rgb(17, 25, 40);
+   border-radius: 16px;
    border: 1px solid rgba(255, 255, 255, 0.125);
    box-shadow: 0 2px 15px #0002;
 
@@ -66,6 +63,30 @@ h1 {
    place-items: center;
 
    margin: 2vh auto;
+
+   &::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      
+      animation: animateBg 6.1s ease-in infinite;
+      background: linear-gradient(45deg,
+      #ff0000 0%,
+      #ff9a00 10%,
+      #d0de21 20%,
+      #4fdc4a 30%,
+      #3fdad8 40%,
+      #2fc9e2 50%,
+      #1c7fee 60%,
+      #5f15f2 70%,
+      #ba0cf8 80%,
+      #fb07d9 90%,
+      #ff0000 100%) repeat 0% 0% / 300% 100%;
+      border-radius: inherit;
+
+
+      filter: blur(8px);
+   }
 
    h2 {
       font-size: 2rem;
@@ -109,8 +130,9 @@ h1 {
       background-color: #061025;
       color: white;
       box-shadow: 0px -3px 15px #43cea2;
+
       &hover ::before {
-         box-shadow :0px -3px 15px orangered;
+         box-shadow: 0px -3px 15px orangered;
       }
    }
 

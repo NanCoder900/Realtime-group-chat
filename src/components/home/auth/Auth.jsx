@@ -1,10 +1,9 @@
 import React, { useRef, forwardRef, useState } from "react";
 import { useAuth } from "../../../contexts/AuthContext";
-import { faFacebookSquare, faGithub, faMicrosoft } from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faMicrosoft } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import googleLogo from "../../../../Assets/Graphics/google_logo.png";
 import "../../../sass/components/auth/_auth.scss";
-import { faLitecoinSign, faRightToBracket } from "@fortawesome/free-solid-svg-icons";
 
 const Feild = forwardRef(({ inputType, id, placeholder, name }, ref) => {
    return (
@@ -121,7 +120,7 @@ export default function Auth({ authType }) {
                />
             </div>
             <button type="submit" disabled={loading} className="btn btn-submit">
-            <FontAwesomeIcon icon={faRightToBracket} />  {authType === "login" ? "Login" : "Sign Up"}
+            {authType === "login" ? "Login" : "Sign Up"}
             </button>
             {currentUser && currentUser.email}
          </form>
