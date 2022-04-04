@@ -1,9 +1,10 @@
 import React, { useRef, forwardRef, useState } from "react";
 import { useAuth } from "../../../contexts/AuthContext";
-import { faFacebookSquare, faGithub } from "@fortawesome/free-brands-svg-icons";
+import { faFacebookSquare, faGithub, faMicrosoft } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import googleLogo from "../../../../Assets/Graphics/google_logo.png";
 import "../../../sass/components/auth/_auth.scss";
+import { faLitecoinSign, faRightToBracket } from "@fortawesome/free-solid-svg-icons";
 
 const Feild = forwardRef(({ inputType, id, placeholder, name }, ref) => {
    return (
@@ -90,14 +91,14 @@ export default function Auth({ authType }) {
 
             <div className="auth-btns-cont">
                <button className="btn btn-facebook" onClick={e => handleAuthWithFacebook(e)}>
-                  <FontAwesomeIcon icon={faFacebookSquare} /> Facebook
+                  <FontAwesomeIcon icon={faMicrosoft} /> Microsoft Account
                </button>
                <button className="btn btn-google" onClick={e => handleAuthWithGoogle(e)}>
                   <img src={googleLogo} alt="G" className="google-logo" />{" "}
-                  Google
+                  Google Account
                </button>
                <button className="btn btn-github" onClick={e => handleAuthWithGithub(e)}>
-                  <FontAwesomeIcon icon={faGithub} /> Github
+                  <FontAwesomeIcon icon={faGithub} /> Github Account
                </button>
             </div>
 
@@ -112,6 +113,7 @@ export default function Auth({ authType }) {
                   name="Email"
                />
                <Feild
+                
                   id="password"
                   inputType="password"
                   ref={passwordRef}
@@ -119,7 +121,7 @@ export default function Auth({ authType }) {
                />
             </div>
             <button type="submit" disabled={loading} className="btn btn-submit">
-               {authType === "login" ? "Login" : "Sign Up"}
+            <FontAwesomeIcon icon={faRightToBracket} />  {authType === "login" ? "Login" : "Sign Up"}
             </button>
             {currentUser && currentUser.email}
          </form>

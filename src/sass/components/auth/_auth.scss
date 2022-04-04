@@ -2,16 +2,26 @@
 @use "../../utilities/btn"as *;
 @use "../../utilities/grid"as *;
 
-body {
-   background: linear-gradient(to right, #43cea2, #185a9d);
-   color: #fff;
-   height: 100vh;
 
-   background-color: #43cea2;
-   background-image:
-      radial-gradient(at 47% 33%, hsl(161.01, 59%, 54%) 0, transparent 59%),
-      radial-gradient(at 82% 65%, hsl(210.23, 73%, 35%) 0, transparent 55%);
+@keyframes animateBg {
+	0% {
+		background-position: 0% 0%;
+	}
+	100% {
+		background-position: 0% 100%;
+	}
 }
+body {
+	animation: animateBg 6.1s  ease-in infinite;
+	background-image: linear-gradient(0deg,#cf5c5c,#c19b4a,#def2a0,#c6ee4a,#42eca6,#64b3d9,#126675,#498ada,#5b73df,#897ed3,#cf5c5c,#c19b4a);
+	background-size: 100% 1100%;
+	height: 100vh;
+	width: 100vw;
+}
+
+
+
+
 
 .wrapper {
    position: absolute;
@@ -26,27 +36,27 @@ h1 {
    text-align: center;
    font-size: var(--fsz);
    margin-top: 0.5rem;
-   color: hsl(0, 0%, 25%);
+   color: whitesmoke;
    // color: hsl(0, 0%, 80%);
 
    strong {
       font-size: var(--fsz);
-      color: hsl(0, 0%, 20%);
+      color: red;
       // color: hsl(0, 0%, 90%);
    }
 }
 
 .container {
    width: clamp(30vw, 500px, 90vw);
-   padding-block: 2vh;
+   padding-block: 5.3vh;
    border-radius: 0.3rem;
    background-color: white;
    // background: #222;
    // box-shadow: 0 3px 15px #fffd;
    // box-shadow: 20px 20px 50px #00d2c6,
    //    -30px -30px 60px #00ffff;
-   backdrop-filter: blur(25px) saturate(200%);
-   -webkit-backdrop-filter: blur(25px) saturate(200%);
+   backdrop-filter: blur(10px) saturate(150%);
+   -webkit-backdrop-filter: blur(10px) saturate(200%);
    background-color: rgba(17, 25, 40, 0.67);
    border-radius: 12px;
    border: 1px solid rgba(255, 255, 255, 0.125);
@@ -96,9 +106,12 @@ h1 {
    }
 
    &.btn-facebook {
-      background-color: map-get($map: c.$clr-brands, $key: facebook);
+      background-color: #061025;
       color: white;
       box-shadow: 0px -3px 15px #43cea2;
+      &hover ::before {
+         box-shadow :0px -3px 15px orangered;
+      }
    }
 
    &.btn-google {
